@@ -1,11 +1,41 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/AuthContext";
 import ThemeToggle from "@/components/ThemeToggle";
+import userImage from "@/assets/user.png";
+import logoutImage from "@/assets/logout.png";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { isAuthenticated, user, logout } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleUserClick = () => {
+    if (isAuthenticated) {
+      // If user is logged in, show logout option or user profile
+      // For now, we'll just logout
+      logout();
+    } else {
+      // If user is not logged in, redirect to login with current location
+      navigate('/login', { state: { from: location } });
+    }
+  };
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
+
+  const handleBookService = () => {
+    if (isAuthenticated) {
+      navigate('/checkout');
+    } else {
+      navigate('/login', { state: { from: { pathname: '/checkout' } } });
+    }
+  };
 
   const navItems = [
     {
@@ -84,8 +114,50 @@ const Navigation = () => {
           {/* CTA Button & Theme Toggle */}
           <div className="hidden md:flex items-center gap-2">
             <ThemeToggle />
-            <Button asChild>
-              <Link to="/contact">Book Service</Link>
+            {isAuthenticated ? (
+              <div className="flex items-center gap-2">
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  onClick={() => navigate('/dashboard')}
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
+                  Dashboard
+                </Button>
+                <span className="text-sm text-muted-foreground">
+                  Welcome, {user?.name}
+                </span>
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="relative"
+                  onClick={handleLogout}
+                  title="Logout"
+                >
+                  <img 
+                    src={logoutImage} 
+                    alt="Logout" 
+                    className="h-6 w-6 rounded-full"
+                  />
+                </Button>
+              </div>
+            ) : (
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="relative"
+                onClick={handleUserClick}
+                title="Login"
+              >
+                <img 
+                  src={userImage} 
+                  alt="User" 
+                  className="h-6 w-6 rounded-full"
+                />
+              </Button>
+            )}
+            <Button onClick={handleBookService}>
+              Book Service
             </Button>
           </div>
 
@@ -133,10 +205,64 @@ const Navigation = () => {
               <div className="flex justify-center pb-2">
                 <ThemeToggle />
               </div>
-              <Button asChild className="w-full">
-                <Link to="/contact" onClick={() => setIsOpen(false)}>
-                  Book Service
-                </Link>
+              <div className="flex justify-center pb-2">
+                {isAuthenticated ? (
+                  <div className="flex flex-col items-center gap-2">
+                    <Button 
+                      variant="ghost" 
+                      size="sm"
+                      onClick={() => {
+                        navigate('/dashboard');
+                        setIsOpen(false);
+                      }}
+                      className="text-sm text-muted-foreground hover:text-foreground"
+                    >
+                      Dashboard
+                    </Button>
+                    <span className="text-sm text-muted-foreground">
+                      Welcome, {user?.name}
+                    </span>
+                    <Button 
+                      variant="ghost" 
+                      size="icon" 
+                      className="relative"
+                      onClick={() => {
+                        handleLogout();
+                        setIsOpen(false);
+                      }}
+                      title="Logout"
+                    >
+                      <img 
+                        src={logoutImage} 
+                        alt="Logout" 
+                        className="h-6 w-6 rounded-full"
+                      />
+                    </Button>
+                  </div>
+                ) : (
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="relative"
+                    onClick={() => {
+                      handleUserClick();
+                      setIsOpen(false);
+                    }}
+                    title="Login"
+                  >
+                    <img 
+                      src={userImage} 
+                      alt="User" 
+                      className="h-6 w-6 rounded-full"
+                    />
+                  </Button>
+                )}
+              </div>
+              <Button onClick={() => {
+                handleBookService();
+                setIsOpen(false);
+              }} className="w-full">
+                Book Service
               </Button>
             </div>
           </div>

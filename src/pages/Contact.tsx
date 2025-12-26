@@ -14,15 +14,18 @@ const Contact = () => {
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-background">
       <Navigation />
       
-      <section className="py-20 md:py-32 bg-gradient-to-b from-vanilla to-background">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
-          <h1 className="text-5xl md:text-7xl font-display font-bold text-foreground mb-6">
-            Get in Touch
+      <section className="py-20 md:py-32 bg-background relative overflow-hidden">
+        {/* Background glow */}
+        <div className="absolute inset-0 bg-brand-radial opacity-20 pointer-events-none" />
+        
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center relative z-10">
+          <h1 className="text-5xl md:text-7xl font-display font-bold mb-6 animate-fade-up">
+            Get in <span className="bg-brand-gradient bg-clip-text text-transparent">Touch</span>
           </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto animate-fade-up" style={{ animationDelay: '100ms' }}>
             Have questions? Need a repair? We're here to help.
           </p>
         </div>
@@ -32,7 +35,7 @@ const Contact = () => {
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Contact Form */}
-            <div className="bg-card rounded-lg border border-border p-8">
+            <div className="bg-card/50 backdrop-blur-sm rounded-2xl border border-primary/20 p-8 hover:shadow-glow-sm transition-all duration-300">
               <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-6">
                 Send Us a Message
               </h2>
@@ -116,7 +119,7 @@ const Contact = () => {
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-1">Email</h3>
-                      <p className="text-muted-foreground">support@techrevive.com</p>
+                      <p className="text-muted-foreground">support@loyal-tech.com</p>
                     </div>
                   </div>
 

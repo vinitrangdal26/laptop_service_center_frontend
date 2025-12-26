@@ -72,12 +72,15 @@ const Navigation = () => {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 border-b border-border">
+    <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60 border-b border-border/50 shadow-lg">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <span className="text-2xl font-display font-bold text-primary">TechRevive</span>
+            <span className="text-2xl font-display font-bold">
+              <span className="text-white">Loyal</span>
+              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Tech</span>
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -86,20 +89,20 @@ const Navigation = () => {
               <div key={item.title} className="relative group">
                 <Link
                   to={item.path}
-                  className="px-4 py-2 text-sm font-medium text-foreground hover:text-primary transition-colors flex items-center gap-1"
+                  className="px-4 py-2 text-sm font-medium text-foreground/80 hover:text-primary transition-all duration-300 flex items-center gap-1 relative after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-0.5 after:bg-brand-gradient after:transition-all after:duration-300 hover:after:w-full"
                 >
                   {item.title}
                   {item.dropdown && <ChevronDown className="h-4 w-4" />}
                 </Link>
                 
                 {item.dropdown && (
-                  <div className="absolute left-0 mt-0 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 bg-popover border border-border rounded-md shadow-lg z-50">
+                  <div className="absolute left-0 mt-0 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 bg-card/95 backdrop-blur-xl border border-primary/20 rounded-xl shadow-glow-sm z-50">
                     <div className="py-2">
                       {item.dropdown.map((subItem) => (
                         <a
                           key={subItem.label}
                           href={subItem.path}
-                          className="block px-4 py-2 text-sm text-popover-foreground hover:bg-muted transition-colors"
+                          className="block px-4 py-2 text-sm text-foreground/80 hover:text-primary hover:bg-primary/10 transition-all duration-200"
                         >
                           {subItem.label}
                         </a>
@@ -125,7 +128,7 @@ const Navigation = () => {
                   Dashboard
                 </Button>
                 <span className="text-sm text-muted-foreground">
-                  Welcome, {user?.name}
+                  Welcome, {user?.first_name || user?.email}
                 </span>
                 <Button 
                   variant="ghost" 
@@ -156,7 +159,10 @@ const Navigation = () => {
                 />
               </Button>
             )}
-            <Button onClick={handleBookService}>
+            <Button 
+              onClick={handleBookService}
+              className="bg-brand-gradient hover:shadow-glow hover:scale-105 transition-all duration-300 border-0"
+            >
               Book Service
             </Button>
           </div>
@@ -220,7 +226,7 @@ const Navigation = () => {
                       Dashboard
                     </Button>
                     <span className="text-sm text-muted-foreground">
-                      Welcome, {user?.name}
+                      Welcome, {user?.first_name || user?.email}
                     </span>
                     <Button 
                       variant="ghost" 

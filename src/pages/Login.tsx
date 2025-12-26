@@ -13,13 +13,14 @@ const Login = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
-  const { login, register } = useAuth();
+  const { login, register, googleLogin, error, clearError } = useAuth();
 
   // Get the redirect path from location state or default to home
   const redirectPath = location.state?.from?.pathname || "/";
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    clearError();
     setIsLoading(true);
     
     const formData = new FormData(e.currentTarget);
@@ -33,10 +34,11 @@ const Login = () => {
         description: "Welcome back!",
       });
       navigate(redirectPath, { replace: true });
-    } catch (error) {
+    } catch (err: any) {
+      const errorMessage = err.response?.data?.detail || error || "Invalid email or password. Please try again.";
       toast({
         title: "Login failed",
-        description: "Invalid email or password. Please try again.",
+        description: errorMessage,
         variant: "destructive",
       });
     } finally {
@@ -46,10 +48,12 @@ const Login = () => {
 
   const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    clearError();
     setIsLoading(true);
     
     const formData = new FormData(e.currentTarget);
-    const name = formData.get("register-name") as string;
+    const firstName = formData.get("register-name")?.toString().split(" ")[0] || "";
+    const lastName = formData.get("register-name")?.toString().split(" ").slice(1).join(" ") || "";
     const email = formData.get("register-email") as string;
     const password = formData.get("register-password") as string;
     const confirmPassword = formData.get("register-confirm") as string;
@@ -65,16 +69,17 @@ const Login = () => {
     }
 
     try {
-      await register(name, email, password);
+      await register(email, password, firstName, lastName);
       toast({
         title: "Registration successful",
         description: "Account created successfully!",
       });
       navigate(redirectPath, { replace: true });
-    } catch (error) {
+    } catch (err: any) {
+      const errorMessage = err.response?.data?.detail || error || "Failed to create account. Please try again.";
       toast({
         title: "Registration failed",
-        description: "Failed to create account. Please try again.",
+        description: errorMessage,
         variant: "destructive",
       });
     } finally {
@@ -84,22 +89,22 @@ const Login = () => {
 
   const handleGoogleLogin = () => {
     toast({
-      title: "Google Sign-In not connected",
-      description: "Backend authentication needs to be enabled to make this work.",
+      title: "Google Sign-In",
+      description: "Google authentication requires additional setup. Please use email/password for now.",
     });
   };
 
   const handleForgotPassword = () => {
     toast({
-      title: "Reset password email sent",
-      description: "Backend functionality needed to actually send the email.",
+      title: "Password Reset",
+      description: "Password reset functionality is coming soon.",
     });
   };
 
   const handleTermsClick = () => {
     toast({
       title: "Terms & Conditions",
-      description: "Terms and conditions page would open here.",
+      description: "Please review our terms and conditions page.",
     });
   };
 

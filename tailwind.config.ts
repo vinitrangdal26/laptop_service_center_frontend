@@ -15,7 +15,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        display: ['Playfair Display', 'serif'],
+        display: ['Space Grotesk', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {
@@ -73,6 +73,17 @@ export default {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      backgroundImage: {
+        "brand-gradient": "linear-gradient(135deg, hsl(270 90% 60%), hsl(320 90% 65%))",
+        "brand-radial": "radial-gradient(circle at top, rgba(168,85,247,0.35), transparent 60%)",
+        "brand-radial-center": "radial-gradient(circle at center, rgba(168,85,247,0.2), rgba(236,72,153,0.2), transparent 70%)",
+      },
+      boxShadow: {
+        glow: "0 0 30px rgba(168,85,247,0.45), 0 0 60px rgba(168,85,247,0.25)",
+        "glow-pink": "0 0 30px rgba(236,72,153,0.45), 0 0 60px rgba(236,72,153,0.25)",
+        "glow-sm": "0 0 15px rgba(168,85,247,0.35)",
+        "glow-lg": "0 0 40px rgba(168,85,247,0.5), 0 0 80px rgba(168,85,247,0.3)",
+      },
       keyframes: {
         "accordion-down": {
           from: {
@@ -100,11 +111,31 @@ export default {
             transform: "translateY(0)",
           },
         },
+        fadeUp: {
+          "0%": { opacity: "0", transform: "translateY(30px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        fadeDown: {
+          "0%": { opacity: "0", transform: "translateY(-30px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-10px)" },
+        },
+        glow: {
+          "0%, 100%": { boxShadow: "0 0 20px rgba(168,85,247,0.3)" },
+          "50%": { boxShadow: "0 0 40px rgba(168,85,247,0.6), 0 0 60px rgba(236,72,153,0.4)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in": "fade-in 0.4s ease-out",
+        "fade-up": "fadeUp 0.6s ease-out forwards",
+        "fade-down": "fadeDown 0.6s ease-out forwards",
+        "float-slow": "float 6s ease-in-out infinite",
+        "glow-pulse": "glow 3s ease-in-out infinite",
       },
     },
   },

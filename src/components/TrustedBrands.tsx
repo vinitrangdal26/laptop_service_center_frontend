@@ -29,10 +29,13 @@ export function TrustedBrands() {
   const duplicatedBrands = [...brands, ...brands, ...brands];
 
   return (
-    <section className="py-16 md:py-24 bg-vanilla overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <h2 className="text-3xl md:text-5xl font-display font-bold text-primary text-center mb-12">
-          Trusted Brands We Service
+    <section className="py-16 md:py-24 bg-background/50 backdrop-blur-sm overflow-hidden relative">
+      {/* Subtle glow */}
+      <div className="absolute inset-0 bg-brand-radial opacity-10 pointer-events-none" />
+      
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        <h2 className="text-3xl md:text-5xl font-display font-bold text-center mb-12">
+          <span className="bg-brand-gradient bg-clip-text text-transparent">Trusted Brands</span> We Service
         </h2>
 
         <div className="relative">

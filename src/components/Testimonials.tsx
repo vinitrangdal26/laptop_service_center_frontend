@@ -9,7 +9,7 @@ const testimonials = [
     name: "Sarah Johnson",
     role: "Small Business Owner",
     rating: 5,
-    quote: "TechRevive saved my business laptop in under 2 hours. Professional service and fair pricing!",
+    quote: "Loyal-Tech saved my business laptop in under 2 hours. Professional service and fair pricing!",
     service: "Laptop Repair",
   },
   {
@@ -32,9 +32,12 @@ const testimonials = [
 
 const Testimonials = () => {
   return (
-    <section className="py-16 md:py-24 bg-background">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="text-center mb-12">
+    <section className="py-16 md:py-24 bg-background relative overflow-hidden">
+      {/* Subtle background glow */}
+      <div className="absolute inset-0 bg-brand-radial opacity-20 pointer-events-none" />
+      
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        <div className="text-center mb-12 animate-fade-up">
           <h2 className="text-3xl md:text-5xl font-display font-bold text-foreground mb-4">
             What Our Customers Say
           </h2>
@@ -47,13 +50,14 @@ const Testimonials = () => {
           {testimonials.map((testimonial, index) => (
             <div
               key={index}
-              className="bg-card p-6 rounded-lg border border-border hover-lift"
+              className="bg-card/50 backdrop-blur-sm p-6 rounded-2xl border border-primary/20 hover:border-primary/50 hover:shadow-glow-sm hover:-translate-y-2 transition-all duration-300"
+              style={{ animationDelay: `${index * 100}ms` }}
             >
               <div className="flex items-center gap-4 mb-4">
                 <img
                   src={testimonial.image}
                   alt={testimonial.name}
-                  className="w-16 h-16 rounded-full object-cover"
+                  className="w-16 h-16 rounded-full object-cover ring-2 ring-primary/30"
                 />
                 <div>
                   <h4 className="font-semibold text-card-foreground">
@@ -69,7 +73,7 @@ const Testimonials = () => {
                 {Array.from({ length: testimonial.rating }).map((_, i) => (
                   <Star
                     key={i}
-                    className="h-5 w-5 fill-primary text-primary"
+                    className="h-5 w-5 fill-primary text-primary drop-shadow-glow"
                   />
                 ))}
               </div>

@@ -50,8 +50,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       
       // Store tokens
       storeTokens({
-        access: response.data.tokens.access,
-        refresh: response.data.tokens.refresh,
+        access: response.data.access,
+        refresh: response.data.refresh,
       });
       
       // Set user
@@ -81,8 +81,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       
       // Store tokens
       storeTokens({
-        access: response.data.tokens.access,
-        refresh: response.data.tokens.refresh,
+        access: response.data.access,
+        refresh: response.data.refresh,
       });
       
       // Set user
@@ -107,8 +107,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       
       // Store tokens
       storeTokens({
-        access: response.data.tokens.access,
-        refresh: response.data.tokens.refresh,
+        access: response.data.access,
+        refresh: response.data.refresh,
       });
       
       // Set user
@@ -127,11 +127,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const logout = async () => {
     try {
       setIsLoading(true);
-      const tokens = getStoredTokens();
-      
-      if (tokens?.refresh) {
-        await authAPI.logout(tokens.refresh);
-      }
+      await authAPI.logout();
     } catch (error) {
       console.error('Logout error:', error);
     } finally {

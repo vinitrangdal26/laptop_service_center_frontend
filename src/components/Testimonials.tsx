@@ -9,7 +9,7 @@ const testimonials = [
     name: "Sarah Johnson",
     role: "Small Business Owner",
     rating: 5,
-    quote: "Loyal-Tech saved my business laptop in under 2 hours. Professional service and fair pricing!",
+    quote: "Loyal Tech saved my business laptop in under 2 hours. Absolutely cinematic service and fair pricing!",
     service: "Laptop Repair",
   },
   {
@@ -17,7 +17,7 @@ const testimonials = [
     name: "Michael Chen",
     role: "Marketing Director",
     rating: 5,
-    quote: "Bought a refurbished MacBook Pro and it's like new. Great warranty and customer support.",
+    quote: "Bought a refurbished MacBook Pro and it's like new. The quality is insane for the price. Great warranty and support.",
     service: "Refurbished Purchase",
   },
   {
@@ -25,24 +25,21 @@ const testimonials = [
     name: "Emily Rodriguez",
     role: "Graduate Student",
     rating: 5,
-    quote: "Trade-in process was seamless. Got a fair price for my old laptop and upgraded affordably.",
+    quote: "The trade-in process was seamless and fast. Got a great price for my old laptop and upgraded without breaking the bank.",
     service: "Trade-In",
   },
 ];
 
 const Testimonials = () => {
   return (
-    <section className="py-16 md:py-24 bg-background relative overflow-hidden">
-      {/* Subtle background glow */}
-      <div className="absolute inset-0 bg-brand-radial opacity-20 pointer-events-none" />
-      
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-12 animate-fade-up">
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-foreground mb-4">
-            What Our Customers Say
+    <section className="py-16 md:py-24 bg-gray-950/50">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <h2 className="gta-heading text-4xl md:text-6xl text-white mb-4">
+            CLIENT TESTIMONIALS
           </h2>
-          <p className="text-lg text-muted-foreground">
-            Trusted by thousands of satisfied customers
+          <p className="text-lg text-white/70 max-w-2xl mx-auto font-sans">
+            Trusted by thousands of satisfied customers across the city.
           </p>
         </div>
 
@@ -50,20 +47,19 @@ const Testimonials = () => {
           {testimonials.map((testimonial, index) => (
             <div
               key={index}
-              className="bg-card/50 backdrop-blur-sm p-6 rounded-2xl border border-primary/20 hover:border-primary/50 hover:shadow-glow-sm hover:-translate-y-2 transition-all duration-300"
-              style={{ animationDelay: `${index * 100}ms` }}
+              className="glass-card p-6 rounded-lg flex flex-col h-full hover:-translate-y-2 transition-transform duration-300 hover:shadow-glow"
             >
               <div className="flex items-center gap-4 mb-4">
                 <img
                   src={testimonial.image}
                   alt={testimonial.name}
-                  className="w-16 h-16 rounded-full object-cover ring-2 ring-primary/30"
+                  className="w-16 h-16 rounded-full object-cover border-2 border-fuchsia-500/50"
                 />
                 <div>
-                  <h4 className="font-semibold text-card-foreground">
+                  <h4 className="gta-heading text-lg text-white">
                     {testimonial.name}
                   </h4>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-white/60 font-sans">
                     {testimonial.role}
                   </p>
                 </div>
@@ -73,17 +69,18 @@ const Testimonials = () => {
                 {Array.from({ length: testimonial.rating }).map((_, i) => (
                   <Star
                     key={i}
-                    className="h-5 w-5 fill-primary text-primary drop-shadow-glow"
+                    className="h-5 w-5 fill-cyan-400 text-cyan-400"
+                    style={{ filter: 'drop-shadow(0 0 5px hsl(var(--secondary)))' }}
                   />
                 ))}
               </div>
 
-              <p className="text-card-foreground italic mb-4">
+              <p className="text-white/80 italic mb-4 font-sans flex-grow">
                 "{testimonial.quote}"
               </p>
 
-              <div className="inline-block">
-                <span className="text-xs font-medium px-3 py-1 rounded-full bg-primary/10 text-primary">
+              <div className="mt-auto">
+                <span className="gta-heading text-xs bg-gradient-to-r from-fuchsia-500 to-cyan-400 text-white px-3 py-1 rounded-full shadow-lg">
                   {testimonial.service}
                 </span>
               </div>

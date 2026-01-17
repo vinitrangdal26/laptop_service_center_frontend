@@ -1,141 +1,87 @@
 import { Link } from "react-router-dom";
-import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import { Facebook, Twitter, Instagram, Linkedin, LucideIcon } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
+  const SocialLink = ({ Icon, href }: { Icon: LucideIcon, href: string }) => (
+    <a href={href} className="text-gray-400 hover:text-cyan-400 transition-colors duration-300">
+      <Icon className="h-6 w-6" />
+    </a>
+  );
+
+  const FooterLink = ({ to, children }: { to: string, children: React.ReactNode }) => (
+    <li>
+      <Link to={to} className="text-gray-400 hover:text-fuchsia-500 transition-colors duration-300 text-sm tracking-wider">
+        {children}
+      </Link>
+    </li>
+  );
+
   return (
-    <footer className="relative bg-background/95 backdrop-blur-xl border-t border-primary/20">
-      {/* Gradient divider */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-brand-gradient" />
-      
-      {/* Subtle glow effect */}
-      <div className="absolute inset-0 bg-brand-radial opacity-10 pointer-events-none" />
-      
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
-          {/* Company Info */}
-          <div>
-            <h3 className="text-2xl font-display font-bold mb-4">
-              <span className="text-white">Loyal</span>
-              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Tech</span>
+    <footer className="glass-card mx-4 my-8 border-t-2 border-fuchsia-500/30 shadow-2xl shadow-fuchsia-500/10">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 mb-12 text-white">
+          
+          {/* Logo and Socials */}
+          <div className="lg:col-span-2">
+            <h3 className="gta-heading text-4xl mb-4">
+              LOYAL-TECH
             </h3>
-            <p className="text-foreground/60 mb-4">
-              Your trusted partner for tech repair, refurbished devices, and trade-ins.
+            <p className="text-gray-400 mb-6 max-w-sm text-sm leading-relaxed">
+              Your one-stop shop for elite tech services and premium refurbished gear. We're not just fixing devices; we're upgrading your digital life.
             </p>
-            <div className="flex gap-4">
-              <a href="#" className="text-foreground/60 hover:text-primary hover:scale-110 transition-all duration-300">
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a href="#" className="text-foreground/60 hover:text-primary hover:scale-110 transition-all duration-300">
-                <Twitter className="h-5 w-5" />
-              </a>
-              <a href="#" className="text-foreground/60 hover:text-secondary hover:scale-110 transition-all duration-300">
-                <Instagram className="h-5 w-5" />
-              </a>
-              <a href="#" className="text-foreground/60 hover:text-primary hover:scale-110 transition-all duration-300">
-                <Linkedin className="h-5 w-5" />
-              </a>
+            <div className="flex gap-5">
+              <SocialLink Icon={Twitter} href="#" />
+              <SocialLink Icon={Instagram} href="#" />
+              <SocialLink Icon={Facebook} href="#" />
+              <SocialLink Icon={Linkedin} href="#" />
             </div>
           </div>
 
           {/* Services */}
           <div>
-            <h4 className="font-semibold mb-4 text-foreground">Services</h4>
-            <ul className="space-y-2">
-              <li>
-                <a href="/services#laptop-repair" className="text-foreground/60 hover:text-primary transition-all duration-300">
-                  Laptop Repair
-                </a>
-              </li>
-              <li>
-                <a href="/services#mobile-repair" className="text-foreground/60 hover:text-primary transition-all duration-300">
-                  Mobile Repair
-                </a>
-              </li>
-              <li>
-                <a href="/services#data-recovery" className="text-foreground/60 hover:text-primary transition-all duration-300">
-                  Data Recovery
-                </a>
-              </li>
-              <li>
-                <a href="/services#hardware-upgrades" className="text-foreground/60 hover:text-primary transition-all duration-300">
-                  Hardware Upgrades
-                </a>
-              </li>
+            <h4 className="gta-heading text-lg mb-4 border-b-2 border-cyan-400/50 pb-2 inline-block">Services</h4>
+            <ul className="space-y-3">
+              <FooterLink to="/services#laptop-repair">Laptop Repair</FooterLink>
+              <FooterLink to="/services#mobile-repair">Mobile Repair</FooterLink>
+              <FooterLink to="/services#data-recovery">Data Recovery</FooterLink>
+              <FooterLink to="/services#hardware-upgrades">Upgrades</FooterLink>
             </ul>
           </div>
 
           {/* Products */}
           <div>
-            <h4 className="font-semibold mb-4 text-foreground">Products</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link to="/products#laptops" className="text-foreground/60 hover:text-primary transition-all duration-300">
-                  Refurbished Laptops
-                </Link>
-              </li>
-              <li>
-                <Link to="/products#mobile" className="text-foreground/60 hover:text-primary transition-all duration-300">
-                  Mobile Devices
-                </Link>
-              </li>
-              <li>
-                <Link to="/products#accessories" className="text-foreground/60 hover:text-primary transition-all duration-300">
-                  Accessories
-                </Link>
-              </li>
-              <li>
-                <Link to="/trade-in" className="text-foreground/60 hover:text-primary transition-all duration-300">
-                  Trade-In Program
-                </Link>
-              </li>
+            <h4 className="gta-heading text-lg mb-4 border-b-2 border-cyan-400/50 pb-2 inline-block">Products</h4>
+            <ul className="space-y-3">
+              <FooterLink to="/products#laptops">Laptops</FooterLink>
+              <FooterLink to="/products#mobile">Mobiles</FooterLink>
+              <FooterLink to="/products#accessories">Accessories</FooterLink>
+              <FooterLink to="/trade-in">Trade-In</FooterLink>
             </ul>
           </div>
 
-          {/* Company & Contact */}
+          {/* Company */}
           <div>
-            <h4 className="font-semibold mb-4 text-foreground">Company</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link to="/about" className="text-foreground/60 hover:text-primary transition-all duration-300">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="text-foreground/60 hover:text-primary transition-all duration-300">
-                  Contact
-                </Link>
-              </li>
-              <li>
-                <a href="#" className="text-foreground/60 hover:text-primary transition-all duration-300">
-                  Warranty Info
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-foreground/60 hover:text-primary transition-all duration-300">
-                  Careers
-                </a>
-              </li>
+            <h4 className="gta-heading text-lg mb-4 border-b-2 border-cyan-400/50 pb-2 inline-block">Company</h4>
+            <ul className="space-y-3">
+              <FooterLink to="/about">About Us</FooterLink>
+              <FooterLink to="/contact">Contact</FooterLink>
+              <FooterLink to="#">Careers</FooterLink>
+              <FooterLink to="#">Press Kit</FooterLink>
             </ul>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-primary/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-foreground/60 text-sm">
-            © {currentYear} Loyal-Tech — Premium Laptop Services. All rights reserved.
+        <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-gray-500 text-xs tracking-widest uppercase">
+            © {currentYear} LOYAL-TECH. ALL RIGHTS RESERVED.
           </p>
-          <div className="flex gap-6 text-sm">
-            <a href="#" className="text-foreground/60 hover:text-primary transition-all duration-300">
-              Privacy Policy
-            </a>
-            <a href="#" className="text-foreground/60 hover:text-primary transition-all duration-300">
-              Terms of Service
-            </a>
-            <a href="#" className="text-foreground/60 hover:text-primary transition-all duration-300">
-              Cookie Policy
-            </a>
+          <div className="flex gap-4 text-xs tracking-widest uppercase">
+            <Link to="#" className="text-gray-500 hover:text-cyan-400 transition-colors">Privacy</Link>
+            <span className="text-gray-600">|</span>
+            <Link to="#" className="text-gray-500 hover:text-cyan-400 transition-colors">Terms</Link>
           </div>
         </div>
       </div>

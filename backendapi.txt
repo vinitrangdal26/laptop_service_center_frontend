@@ -1,0 +1,661 @@
+# LOYAL TECH - Production Ready API Documentation
+
+This document provides comprehensive information about all the production-ready APIs implemented in the Django backend.
+
+## 📋 Project Structure
+
+```
+laptop_service_center/
+├── catalog/          # Product & Cart Management
+├── service/          # Service Booking Management
+├── orders/           # Orders, Trade-In, Contact & Newsletter
+├── users/            # Authentication & User Profiles
+└── laptop_service/   # Main Django Configuration
+```
+
+## 🔐 Authentication & Authorization
+
+### JWT Token Based Authentication
+All protected endpoints require a Bearer token in the Authorization header:
+```
+Authorization: Bearer <access_token>
+```
+
+### User Roles
+- **super_admin**: Full system access
+- **admin**: Administrative access
+- **manager**: Management operations
+- **service_engineer**: Service management
+- **technician**: Service execution
+- **customer**: General user access
+
+---
+
+## 📦 API ENDPOINTS
+
+### Authentication APIs
+
+#### 1. **Register User**
+- **Endpoint**: `POST /api/users/register/`
+- **Auth Required**: No
+- **Description**: Create new customer account
+- **Request**:
+  ```json
+  {
+    "email": "user@example.com",
+    "first_name": "John",
+    "last_name": "Doe",
+    "password": "SecurePass123",
+    "password_confirm": "SecurePass123"
+  }
+  ```
+- **Response**: User object with JWT tokens
+
+#### 2. **Login User**
+- **Endpoint**: `POST /api/users/login/`
+- **Auth Required**: No
+- **Description**: Authenticate user and get JWT tokens
+- **Request**:
+  ```json
+  {
+    "email": "user@example.com",
+    "password": "SecurePass123"
+  }
+  ```
+- **Response**: User object with access & refresh tokens
+
+#### 3. **Refresh Token**
+- **Endpoint**: `POST /api/token/refresh/`
+- **Auth Required**: No
+- **Request**:
+  ```json
+  {
+    "refresh": "<refresh_token>"
+  }
+  ```
+- **Response**: New access token
+
+#### 4. **Logout User**
+- **Endpoint**: `POST /api/users/logout/`
+- **Auth Required**: Yes
+- **Request**: Empty or refresh token
+- **Response**: Success message
+
+---
+
+### User Profile APIs
+
+#### 5. **Get Current User Profile**
+- **Endpoint**: `GET /api/users/me/`
+- **Auth Required**: Yes
+- **Response**: Current user's detailed profile
+
+#### 6. **Update User Profile**
+- **Endpoint**: `PUT /api/users/me/`
+- **Auth Required**: Yes
+- **Fields**: `first_name`, `last_name`, `phone`, `avatar`
+
+#### 7. **Get Customer Profile**
+- **Endpoint**: `GET /api/users/customer-profile/`
+- **Auth Required**: Yes
+- **Response**: Customer profile with loyalty points, spending, etc.
+
+#### 8. **Update Customer Profile**
+- **Endpoint**: `PUT /api/users/customer-profile/`
+- **Auth Required**: Yes
+- **Fields**: `address`, `city`, `state`, `postal_code`, `preferred_contact_method`
+
+#### 9. **Get Technician Profile**
+- **Endpoint**: `GET /api/users/technician-profile/`
+- **Auth Required**: Yes (Admin/Technician only)
+- **Response**: Technician details, ratings, specialization
+
+#### 10. **Update Technician Profile**
+- **Endpoint**: `PUT /api/users/technician-profile/`
+- **Auth Required**: Yes (Technician only)
+- **Fields**: `specialty`, `certification`, `experience_years`, `hourly_rate`, `bio`
+
+#### 11. **Change Password**
+- **Endpoint**: `POST /api/users/change-password/`
+- **Auth Required**: Yes
+- **Request**:
+  ```json
+  {
+    "old_password": "CurrentPass123",
+    "new_password": "NewPass456",
+    "new_password_confirm": "NewPass456"
+  }
+  ```
+
+---
+
+### Product & Catalog APIs
+
+#### 12. **Get All Products**
+- **Endpoint**: `GET /api/catalog/products/`
+- **Auth Required**: No
+- **Query Parameters**:
+  - `category`: Filter by category
+  - `brand`: Filter by brand
+  - `condition`: new, refurbished, open_box
+  - `min_price`: Minimum price
+  - `max_price`: Maximum price
+  - `search`: Search by name/description
+  - `ordering`: price, -price, rating, -rating, created_at
+- **Response**: Paginated list of products
+
+#### 13. **Get Product Detail**
+- **Endpoint**: `GET /api/catalog/products/{id}/`
+- **Auth Required**: No
+- **Response**: Full product details with specs, images, reviews
+
+#### 14. **Get Product Reviews**
+- **Endpoint**: `GET /api/catalog/products/{id}/reviews/`
+- **Auth Required**: No
+- **Response**: List of approved reviews with ratings
+
+#### 15. **Add Product Review**
+- **Endpoint**: `POST /api/catalog/products/{id}/add_review/`
+- **Auth Required**: Yes
+- **Request**:
+  ```json
+  {
+    "rating": 5,
+    "title": "Excellent product",
+    "comment": "Great quality and fast shipping"
+  }
+  ```
+
+#### 16. **Get Product Discount**
+- **Endpoint**: `GET /api/catalog/products/{id}/discount/`
+- **Auth Required**: No
+- **Response**: Discount percentage and pricing info
+
+---
+
+### Shopping Cart APIs
+
+#### 17. **Get Shopping Cart**
+- **Endpoint**: `GET /api/catalog/cart/`
+- **Auth Required**: Yes
+- **Response**: Current user's cart with items and totals
+
+#### 18. **Add Item to Cart**
+- **Endpoint**: `POST /api/catalog/cart/`
+- **Auth Required**: Yes
+- **Request**:
+  ```json
+  {
+    "product_id": "uuid",
+    "quantity": 1
+  }
+  ```
+
+#### 19. **Update Cart Item**
+- **Endpoint**: `POST /api/catalog/cart/update_item/`
+- **Auth Required**: Yes
+- **Request**:
+  ```json
+  {
+    "item_id": "uuid",
+    "quantity": 2
+  }
+  ```
+
+#### 20. **Remove Cart Item**
+- **Endpoint**: `DELETE /api/catalog/cart/remove_item/`
+- **Auth Required**: Yes
+- **Request**: `{"item_id": "uuid"}`
+
+#### 21. **Clear Cart**
+- **Endpoint**: `POST /api/catalog/cart/clear/`
+- **Auth Required**: Yes
+
+---
+
+### Service APIs
+
+#### 22. **Get All Services**
+- **Endpoint**: `GET /api/services/services/`
+- **Auth Required**: No
+- **Query Parameters**: `category`, `search`, `min_price`, `max_price`, `ordering`
+- **Response**: List of available services
+
+#### 23. **Get Service Detail**
+- **Endpoint**: `GET /api/services/services/{id}/`
+- **Auth Required**: No
+- **Response**: Full service details with description, pricing, includes
+
+#### 24. **Get Service Reviews**
+- **Endpoint**: `GET /api/services/services/{id}/reviews/`
+- **Auth Required**: No
+- **Response**: List of service reviews
+
+#### 25. **Book a Service**
+- **Endpoint**: `POST /api/services/services/{id}/book/`
+- **Auth Required**: Yes
+- **Request**:
+  ```json
+  {
+    "preferred_date": "2025-12-30",
+    "preferred_time": "10:00",
+    "laptop_brand": "Dell",
+    "laptop_model": "XPS 13",
+    "issue_description": "Screen has dead pixels",
+    "budget": 200,
+    "contact_method": "phone"
+  }
+  ```
+- **Response**: Booking confirmation with reference number
+
+#### 26. **Get Service Bookings**
+- **Endpoint**: `GET /api/services/bookings/`
+- **Auth Required**: Yes
+- **Query Parameters**: `status`, `preferred_date`
+- **Response**: User's service bookings
+
+#### 27. **Get Booking Detail**
+- **Endpoint**: `GET /api/services/bookings/{id}/`
+- **Auth Required**: Yes
+- **Response**: Full booking details with timeline
+
+#### 28. **Cancel Service Booking**
+- **Endpoint**: `POST /api/services/bookings/{id}/cancel/`
+- **Auth Required**: Yes
+
+#### 29. **Add Review to Booking**
+- **Endpoint**: `POST /api/services/bookings/{id}/add_review/`
+- **Auth Required**: Yes
+- **Request**:
+  ```json
+  {
+    "rating": 5,
+    "comment": "Excellent service"
+  }
+  ```
+
+---
+
+### Order & Checkout APIs
+
+#### 30. **Create Order from Cart**
+- **Endpoint**: `POST /api/orders/orders/`
+- **Auth Required**: Yes
+- **Request**:
+  ```json
+  {
+    "cart_id": "uuid",
+    "shipping_address": {
+      "first_name": "John",
+      "last_name": "Doe",
+      "address": "123 Main St",
+      "city": "New York",
+      "state": "NY",
+      "zip_code": "10001",
+      "country": "USA",
+      "phone": "+1234567890"
+    },
+    "billing_address": {"same_as_shipping": true},
+    "shipping_method": "standard",
+    "payment_method": "credit_card",
+    "notes": "Handle with care"
+  }
+  ```
+- **Response**: Order confirmation with order number
+
+#### 31. **Process Payment**
+- **Endpoint**: `POST /api/orders/orders/{order_id}/pay/`
+- **Auth Required**: Yes
+- **Request**:
+  ```json
+  {
+    "payment_method": "credit_card",
+    "card_token": "tok_visa_4242",
+    "billing_name": "John Doe"
+  }
+  ```
+- **Response**: Payment confirmation with transaction details
+
+#### 32. **Get User Orders**
+- **Endpoint**: `GET /api/orders/orders/`
+- **Auth Required**: Yes
+- **Query Parameters**: `status`, `payment_status`
+- **Response**: List of user's orders
+
+#### 33. **Get Order Detail**
+- **Endpoint**: `GET /api/orders/orders/{order_id}/`
+- **Auth Required**: Yes
+- **Response**: Full order details with items, tracking, timeline
+
+#### 34. **Return Order Items**
+- **Endpoint**: `POST /api/orders/orders/{order_id}/return_order/`
+- **Auth Required**: Yes
+- **Request**:
+  ```json
+  {
+    "items": ["item_id_1", "item_id_2"],
+    "reason": "defective",
+    "description": "Device won't power on"
+  }
+  ```
+
+---
+
+### Trade-In APIs
+
+#### 35. **Get Trade-In Quote**
+- **Endpoint**: `POST /api/orders/trade-in/quote/`
+- **Auth Required**: No
+- **Request**:
+  ```json
+  {
+    "device_type": "laptop",
+    "brand": "Dell",
+    "model": "XPS 13",
+    "condition": "good",
+    "year": 2022,
+    "specs": {
+      "processor": "Intel Core i7",
+      "ram": "16GB",
+      "storage": "512GB"
+    },
+    "details": "Minor keyboard wear"
+  }
+  ```
+- **Response**: Quote with estimated value and components breakdown
+
+#### 36. **Submit Trade-In Request**
+- **Endpoint**: `POST /api/orders/trade-in-requests/`
+- **Auth Required**: Yes
+- **Request**:
+  ```json
+  {
+    "quote_id": "QUOTE-2025-001",
+    "device_type": "laptop",
+    "brand": "Dell",
+    "model": "XPS 13",
+    "condition": "good",
+    "description": "Minor keyboard wear",
+    "name": "John Doe",
+    "email": "john@example.com",
+    "phone": "+1234567890",
+    "accept_terms": true,
+    "payment_method": "cash"
+  }
+  ```
+- **Response**: Trade-in request confirmation with tracking
+
+#### 37. **Get Trade-In Status**
+- **Endpoint**: `GET /api/orders/trade-in-requests/{trade_in_number}/`
+- **Auth Required**: Yes
+- **Response**: Current status and timeline
+
+#### 38. **Process Trade-In Payment**
+- **Endpoint**: `POST /api/orders/trade-in-requests/{trade_in_number}/pay/`
+- **Auth Required**: Yes (When approved)
+- **Request**:
+  ```json
+  {
+    "final_value": 425,
+    "payment_method": "bank_transfer",
+    "account_info": {
+      "account_holder": "John Doe",
+      "account_number": "****5678"
+    }
+  }
+  ```
+
+---
+
+### Contact & Newsletter APIs
+
+#### 39. **Submit Contact Form**
+- **Endpoint**: `POST /api/orders/contact/`
+- **Auth Required**: No
+- **Request**:
+  ```json
+  {
+    "name": "John Doe",
+    "email": "john@example.com",
+    "subject": "Help with my laptop",
+    "message": "Screen won't turn on",
+    "phone": "+1234567890"
+  }
+  ```
+- **Response**: Confirmation with contact ID
+
+#### 40. **Subscribe to Newsletter**
+- **Endpoint**: `POST /api/orders/newsletter/subscribe/`
+- **Auth Required**: No
+- **Request**:
+  ```json
+  {
+    "email": "user@example.com",
+    "name": "John Doe",
+    "frequency": "weekly"
+  }
+  ```
+
+#### 41. **Unsubscribe from Newsletter**
+- **Endpoint**: `POST /api/orders/newsletter/unsubscribe/`
+- **Auth Required**: No
+- **Request**: `{"email": "user@example.com"}`
+
+---
+
+## 🔍 Filtering & Search
+
+### Available Filters
+
+**Products**:
+- `category`: repair, upgrade, maintenance, software, data
+- `brand`: Dell, HP, Lenovo, Apple, etc.
+- `condition`: new, refurbished, open_box
+- `min_price`, `max_price`: Price range
+- `search`: Full-text search
+
+**Services**:
+- `category`: repair, upgrade, maintenance, software, data
+- `min_price`, `max_price`: Price range
+- `search`: Full-text search
+
+**Orders**:
+- `status`: pending_payment, confirmed, processing, shipped, delivered
+- `payment_status`: pending, completed, failed, refunded
+
+**Bookings**:
+- `status`: pending, confirmed, in_progress, completed, cancelled
+- `preferred_date`: Booking date filter
+
+---
+
+## 📊 Response Format
+
+### Success Response
+```json
+{
+  "count": 10,
+  "next": "http://api.example.com/api/products/?page=2",
+  "previous": null,
+  "results": [
+    {
+      "id": "uuid",
+      "name": "Product Name",
+      "price": 899.99,
+      ...
+    }
+  ]
+}
+```
+
+### Error Response
+```json
+{
+  "detail": "Not found.",
+  "status_code": 404
+}
+```
+
+### Validation Error Response
+```json
+{
+  "field_name": [
+    "Error message"
+  ]
+}
+```
+
+---
+
+## 🔒 Permissions & Access Control
+
+| Endpoint | Anonymous | Customer | Technician | Manager | Admin |
+|----------|-----------|----------|-----------|---------|-------|
+| GET Products | ✅ | ✅ | ✅ | ✅ | ✅ |
+| POST Review | ❌ | ✅ | ✅ | ✅ | ✅ |
+| POST Order | ❌ | ✅ | ❌ | ❌ | ✅ |
+| GET Orders | ❌ | Own | ✅ | ✅ | ✅ |
+| POST Service Book | ❌ | ✅ | ❌ | ❌ | ✅ |
+| POST Contact | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+---
+
+## 🚀 Pagination
+
+All list endpoints support pagination:
+- **Query Parameter**: `?page=1`
+- **Default Page Size**: 20 items
+- **Maximum Page Size**: 100 items
+
+Example:
+```
+GET /api/catalog/products/?page=2&page_size=50
+```
+
+---
+
+## 📝 Field Validations
+
+### Password Requirements
+- Minimum 8 characters
+- At least one digit
+- At least one letter
+- Cannot be common passwords
+
+### Email Format
+- Valid email format (RFC 5322)
+- Must be unique
+
+### Phone Number
+- Optional field
+- Format: +999999999 (up to 15 digits)
+
+### Dates
+- ISO 8601 format: YYYY-MM-DD
+- Times: HH:MM:SS
+
+---
+
+## 🛠️ Error Handling
+
+### Common HTTP Status Codes
+- **200 OK**: Successful GET/PUT request
+- **201 Created**: Successful POST request
+- **204 No Content**: Successful DELETE request
+- **400 Bad Request**: Invalid input
+- **401 Unauthorized**: Missing or invalid authentication
+- **403 Forbidden**: Insufficient permissions
+- **404 Not Found**: Resource not found
+- **409 Conflict**: Data conflict (e.g., duplicate email)
+- **500 Server Error**: Internal server error
+
+---
+
+## 📦 Models Structure
+
+### User Model
+- UUID primary key
+- Email-based authentication
+- Role-based access control
+- Multiple profile types (Customer, Technician)
+
+### Product Model
+- Flexible specs storage (JSON)
+- Multiple images support
+- Stock management
+- Rating and reviews system
+
+### Order Model
+- Complete order lifecycle tracking
+- Multiple payment methods
+- Address storage
+- Order timeline events
+
+### Service Model
+- Service categories
+- Booking management
+- Review system
+- Technician assignment
+
+### Trade-In Model
+- Automated valuation
+- Device specs tracking
+- Multi-state workflow
+- Payment processing
+
+---
+
+## 🔄 Workflow Examples
+
+### Complete Purchase Workflow
+1. **Browse Products**: GET `/api/catalog/products/`
+2. **Add to Cart**: POST `/api/catalog/cart/`
+3. **Review Cart**: GET `/api/catalog/cart/`
+4. **Create Order**: POST `/api/orders/orders/`
+5. **Process Payment**: POST `/api/orders/orders/{id}/pay/`
+6. **Track Order**: GET `/api/orders/orders/{id}/`
+
+### Service Booking Workflow
+1. **Browse Services**: GET `/api/services/services/`
+2. **Book Service**: POST `/api/services/services/{id}/book/`
+3. **Track Booking**: GET `/api/services/bookings/{id}/`
+4. **Complete & Review**: POST `/api/services/bookings/{id}/add_review/`
+
+### Trade-In Workflow
+1. **Get Quote**: POST `/api/orders/trade-in/quote/`
+2. **Submit Request**: POST `/api/orders/trade-in-requests/`
+3. **Track Status**: GET `/api/orders/trade-in-requests/{number}/`
+4. **Receive Payment**: POST `/api/orders/trade-in-requests/{number}/pay/`
+
+---
+
+## 📚 API Documentation
+
+**Interactive API Documentation**:
+- Swagger UI: `/api/docs/`
+- ReDoc: `/api/redoc/`
+- OpenAPI Schema: `/api/schema/`
+
+---
+
+## 🏪 Ready for Production
+
+This API is production-ready with:
+- ✅ JWT Authentication & Authorization
+- ✅ Role-Based Access Control (RBAC)
+- ✅ Comprehensive Error Handling
+- ✅ Input Validation & Sanitization
+- ✅ Pagination & Filtering
+- ✅ Rate Limiting Ready
+- ✅ CORS Configuration
+- ✅ Database Indexing
+- ✅ Audit Logging
+- ✅ API Documentation
+
+---
+
+## 📞 Support
+
+For API issues or questions, contact the development team.
+
+**Last Updated**: December 27, 2025

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import dellLogo from "@/assets/brands/dell.png";
 import hpLogo from "@/assets/brands/hp.png";
 import lenovoLogo from "@/assets/brands/lenovo.png";
@@ -8,7 +7,6 @@ import appleLogo from "@/assets/brands/apple.png";
 import msiLogo from "@/assets/brands/msi.png";
 import samsungLogo from "@/assets/brands/samsung.png";
 import miLogo from "@/assets/brands/mi.png";
-import { url } from "inspector";
 
 const brands = [
   { name: "Dell", logo: dellLogo },
@@ -23,65 +21,45 @@ const brands = [
 ];
 
 export function TrustedBrands() {
-  const [isPaused, setIsPaused] = useState(false);
-
-  // Duplicate logos for smooth infinite scrolling
-  const duplicatedBrands = [...brands, ...brands, ...brands];
+  // Duplicate logos for a seamless infinite scroll effect
+  const extendedBrands = [...brands, ...brands, ...brands];
 
   return (
-    <section className="py-16 md:py-24 bg-background/50 backdrop-blur-sm overflow-hidden relative">
-      {/* Subtle glow */}
-      <div className="absolute inset-0 bg-brand-radial opacity-10 pointer-events-none" />
+    <section className="py-20 md:py-28 bg-gray-950/50 relative overflow-hidden">
+      <div className="absolute inset-0 w-full h-full bg-grid-cyan-500/10 [mask-image:linear-gradient(to_bottom,white_10%,transparent_90%)]"></div>
       
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-        <h2 className="text-3xl md:text-5xl font-display font-bold text-center mb-12">
-          <span className="bg-brand-gradient bg-clip-text text-transparent">Trusted Brands</span> We Service
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+        <h2 className="gta-heading text-3xl md:text-5xl mb-12">
+          BRANDS IN OUR <span className="text-cyan-400">NETWORK</span>
         </h2>
 
-        <div className="relative">
-          <div
-            className={`flex gap-16 ${
-              isPaused ? "" : "animate-scroll"
-            }`}
-            style={{
-              width: "max-content",
-            }}
-            onMouseEnter={() => setIsPaused(false)}
-            onMouseLeave={() => setIsPaused(false)}
-            
-          >
-            {duplicatedBrands.map((brand, index) => (
-              <div
-                key={`${brand.name}-${index}`}
-                className="flex items-center justify-center opacity-60 hover:opacity-100 transition-all duration-300 hover:scale-110 flex-shrink-0"
-                style={{ minWidth: "100px" }}
-              >
-                <img
-                  src={brand.logo}
-                  alt={`${brand.name} logo`}
-                  className="h-12 md:h-16 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300 dark:invert"
+        <div 
+          className="w-full inline-flex flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]"
+        >
+          <ul className="flex items-center justify-center md:justify-start [&_li]:mx-8 [&_img]:max-w-none animate-infinite-scroll">
+            {extendedBrands.map((brand, index) => (
+              <li key={`${brand.name}-${index}`}>
+                <img 
+                  src={brand.logo} 
+                  alt={`${brand.name} logo`} 
+                  className="h-10 md:h-12 w-auto object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-300 hover:!opacity-100"
                 />
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
+          <ul className="flex items-center justify-center md:justify-start [&_li]:mx-8 [&_img]:max-w-none animate-infinite-scroll" aria-hidden="true">
+            {extendedBrands.map((brand, index) => (
+              <li key={`clone-${brand.name}-${index}`}>
+                <img 
+                  src={brand.logo} 
+                  alt={`${brand.name} logo`} 
+                  className="h-10 md:h-12 w-auto object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-300 hover:!opacity-100"
+                />
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-
-      {/* Scroll Animation Style */}
-      <style>{`
-        @keyframes scroll {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(calc(-100% / 3));
-          }
-        }
-
-        .animate-scroll {
-          animation: scroll 20s linear infinite;
-        }
-      `}</style>
     </section>
   );
 }

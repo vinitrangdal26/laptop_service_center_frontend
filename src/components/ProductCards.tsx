@@ -30,17 +30,14 @@ const products = [
 
 const ProductCards = () => {
   return (
-    <section className="py-16 md:py-24 bg-background relative overflow-hidden">
-      {/* Subtle background glow */}
-      <div className="absolute inset-0 bg-brand-radial opacity-20 pointer-events-none" />
-      
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-12 animate-fade-up">
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-foreground mb-4">
-            Refurbished Deals
+    <section className="py-16 md:py-24 bg-gray-950/50">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <h2 className="gta-heading text-4xl md:text-6xl text-white mb-4">
+            FEATURED INVENTORY
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Certified pre-owned devices with warranty and quality guarantee
+          <p className="text-lg text-white/70 max-w-2xl mx-auto font-sans">
+            Certified pre-owned devices with warranty and quality guarantee.
           </p>
         </div>
 
@@ -48,38 +45,36 @@ const ProductCards = () => {
           {products.map((product, index) => (
             <div
               key={index}
-              className="group bg-card/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-primary/20 hover:border-secondary/50 hover:shadow-glow hover:-translate-y-2 transition-all duration-300"
-              style={{ animationDelay: `${index * 100}ms` }}
+              className="group glass-card rounded-lg overflow-hidden hover:-translate-y-2 transition-transform duration-300 hover:shadow-glow-secondary"
             >
-              <div className="relative aspect-square overflow-hidden">
+              <div className="relative aspect-video overflow-hidden">
                 <img
                   src={product.image}
                   alt={product.name}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
                 <div className="absolute top-4 right-4">
-                  <span className="bg-brand-gradient text-white px-3 py-1 rounded-full text-xs font-medium shadow-glow-sm">
+                  <span className="gta-heading text-xs bg-gradient-to-r from-fuchsia-500 to-cyan-400 text-white px-3 py-1 rounded-full shadow-lg">
                     {product.badge}
                   </span>
                 </div>
               </div>
 
-              <div className="p-6 bg-card/80 backdrop-blur-sm">
-                <h3 className="text-xl font-semibold text-card-foreground mb-2">
+              <div className="p-6">
+                <h3 className="gta-heading text-xl text-white mb-2">
                   {product.name}
                 </h3>
-                <p className="text-sm text-muted-foreground mb-4">{product.specs}</p>
+                <p className="text-sm text-white/60 mb-4 font-sans">{product.specs}</p>
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold font-mono bg-brand-gradient bg-clip-text text-transparent">
+                  <span className="font-mono text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-500 to-cyan-400">
                     {product.price}
                   </span>
                   <Button 
                     asChild 
                     variant="outline" 
-                    size="sm"
-                    className="border-primary/50 hover:bg-primary/10 hover:border-primary hover:shadow-glow-sm transition-all duration-300"
+                    className="gta-heading text-sm border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-white transition-colors duration-300"
                   >
-                    <Link to="/products">Quick View</Link>
+                    <Link to="/products">View Details</Link>
                   </Button>
                 </div>
               </div>
@@ -88,8 +83,8 @@ const ProductCards = () => {
         </div>
 
         <div className="text-center mt-12">
-          <Button asChild size="lg">
-            <Link to="/products">View All Products</Link>
+          <Button asChild size="lg" className="gta-heading bg-gradient-to-r from-fuchsia-500 to-cyan-400 text-white hover:scale-105 transition-transform duration-300">
+            <Link to="/products">Browse All Inventory</Link>
           </Button>
         </div>
       </div>

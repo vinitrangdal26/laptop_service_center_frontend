@@ -99,42 +99,27 @@ export const authAPI = {
     first_name?: string;
     last_name?: string;
   }) => {
-    return apiClient.post(
-      import.meta.env.VITE_AUTH_REGISTER || '/register/',
-      data
-    );
+    return apiClient.post('/users/register/', data);
   },
 
   // Login
   login: (data: { email: string; password: string }) => {
-    return apiClient.post(
-      import.meta.env.VITE_AUTH_LOGIN || '/login/',
-      data
-    );
+    return apiClient.post('/users/login/', data);
   },
 
   // Google Login
   googleLogin: (data: { id_token: string }) => {
-    return apiClient.post(
-      import.meta.env.VITE_AUTH_GOOGLE_LOGIN || '/google-login/',
-      data
-    );
+    return apiClient.post('/users/google-login/', data);
   },
 
   // Logout
-  logout: (refreshToken: string) => {
-    return apiClient.post(
-      import.meta.env.VITE_AUTH_LOGOUT || '/logout/',
-      { refresh_token: refreshToken }
-    );
+  logout: () => {
+    return apiClient.post('/users/logout/', {});
   },
 
   // Refresh Token
-  refreshToken: (refreshToken: string) => {
-    return apiClient.post(
-      import.meta.env.VITE_AUTH_REFRESH_TOKEN || '/token/refresh/',
-      { refresh: refreshToken }
-    );
+  refreshToken: (data: { refresh: string }) => {
+    return apiClient.post('/users/token/refresh/', data);
   },
 };
 
@@ -142,57 +127,41 @@ export const authAPI = {
 export const profileAPI = {
   // Get Profile
   getProfile: () => {
-    return apiClient.get(import.meta.env.VITE_PROFILE_ME || '/me/');
+    return apiClient.get('/users/me/');
   },
 
   // Update Profile
   updateProfile: (data: any) => {
-    return apiClient.put(
-      import.meta.env.VITE_PROFILE_ME || '/me/',
-      data
-    );
+    return apiClient.put('/users/me/', data);
   },
 
   // Change Password
   changePassword: (data: {
     old_password: string;
     new_password: string;
-    confirm_password: string;
+    confirm_password?: string;
   }) => {
-    return apiClient.post(
-      import.meta.env.VITE_PROFILE_CHANGE_PASSWORD || '/me/change-password/',
-      data
-    );
+    return apiClient.post('/users/me/change-password/', data);
   },
 
   // Get Customer Profile
   getCustomerProfile: () => {
-    return apiClient.get(
-      import.meta.env.VITE_PROFILE_CUSTOMER || '/me/customer-profile/'
-    );
+    return apiClient.get('/users/me/customer-profile/');
   },
 
   // Update Customer Profile
   updateCustomerProfile: (data: any) => {
-    return apiClient.put(
-      import.meta.env.VITE_PROFILE_CUSTOMER || '/me/customer-profile/',
-      data
-    );
+    return apiClient.put('/users/me/customer-profile/', data);
   },
 
   // Get Technician Profile
   getTechnicianProfile: () => {
-    return apiClient.get(
-      import.meta.env.VITE_PROFILE_TECHNICIAN || '/me/technician-profile/'
-    );
+    return apiClient.get('/users/me/technician-profile/');
   },
 
   // Update Technician Profile
   updateTechnicianProfile: (data: any) => {
-    return apiClient.put(
-      import.meta.env.VITE_PROFILE_TECHNICIAN || '/me/technician-profile/',
-      data
-    );
+    return apiClient.put('/users/me/technician-profile/', data);
   },
 };
 

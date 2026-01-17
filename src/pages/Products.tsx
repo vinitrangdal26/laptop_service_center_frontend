@@ -1,187 +1,220 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import laptop1 from "@/assets/laptop-1.jpg";
 import laptop2 from "@/assets/laptop-2.jpg";
 import phones from "@/assets/phones-1.jpg";
+import { ArrowRight, Check, ShieldCheck, Tag, Truck } from "lucide-react";
 
 const products = [
-  {
-    id: "laptops",
-    category: "Refurbished Laptops",
-    items: [
-      {
-        image: laptop1,
-        name: "Dell Latitude 7420",
-        specs: ["Intel Core i7-1185G7", "16GB DDR4 RAM", "512GB NVMe SSD", "14\" FHD Display"],
-        condition: "Grade A",
-        price: "$649",
-        warranty: "90-day warranty",
-      },
-      {
-        image: laptop2,
-        name: "HP EliteBook 840 G6",
-        specs: ["Intel Core i5-8265U", "8GB DDR4 RAM", "256GB SSD", "14\" Display"],
-        condition: "Grade A",
-        price: "$449",
-        warranty: "90-day warranty",
-      },
-      {
-        image: laptop1,
-        name: "Lenovo ThinkPad T490",
-        specs: ["Intel Core i7-8565U", "16GB RAM", "512GB SSD", "14\" FHD IPS"],
-        condition: "Grade B",
-        price: "$579",
-        warranty: "90-day warranty",
-      },
-    ],
-  },
-  {
-    id: "mobile",
-    category: "Mobile Devices",
-    items: [
-      {
-        image: phones,
-        name: "iPhone 12 Pro",
-        specs: ["128GB Storage", "Unlocked", "All Colors Available", "6.1\" Display"],
-        condition: "Grade A",
-        price: "$499",
-        warranty: "90-day warranty",
-      },
-      {
-        image: phones,
-        name: "Samsung Galaxy S21",
-        specs: ["256GB Storage", "Unlocked", "5G Compatible", "6.2\" Display"],
-        condition: "Grade A",
-        price: "$429",
-        warranty: "90-day warranty",
-      },
-    ],
-  },
-  {
-    id: "accessories",
-    category: "Accessories",
-    items: [
-      {
-        image: laptop1,
-        name: "Laptop Chargers",
-        specs: ["Universal compatibility", "65W-90W options", "6ft cable", "Certified safe"],
-        condition: "New",
-        price: "$29",
-        warranty: "30-day warranty",
-      },
-      {
-        image: laptop2,
-        name: "Laptop Bags",
-        specs: ["15-17\" compatibility", "Padded protection", "Multiple pockets", "Water resistant"],
-        condition: "New",
-        price: "$39",
-        warranty: "30-day warranty",
-      },
-    ],
-  },
+	{
+		id: "laptops",
+		category: "Refurbished Laptops",
+		items: [
+			{
+				image: laptop1,
+				name: "Dell Latitude 7420",
+				specs: ["Intel Core i7", "16GB RAM", "512GB SSD", '14" FHD'],
+				condition: "Grade A",
+				price: "$649",
+			},
+			{
+				image: laptop2,
+				name: "HP EliteBook 840 G6",
+				specs: ["Intel Core i5", "8GB RAM", "256GB SSD", '14" FHD'],
+				condition: "Grade A",
+				price: "$449",
+			},
+			{
+				image: laptop1,
+				name: "Lenovo ThinkPad T490",
+				specs: ["Intel Core i7", "16GB RAM", "512GB SSD", '14" FHD'],
+				condition: "Grade B",
+				price: "$579",
+			},
+		],
+	},
+	{
+		id: "mobile",
+		category: "Mobile Devices",
+		items: [
+			{
+				image: phones,
+				name: "iPhone 12 Pro",
+				specs: ["128GB", "Unlocked", '6.1" Display'],
+				condition: "Grade A",
+				price: "$499",
+			},
+			{
+				image: phones,
+				name: "Samsung Galaxy S21",
+				specs: ["256GB", "Unlocked", '6.2" Display'],
+				condition: "Grade A",
+				price: "$429",
+			},
+		],
+	},
+	{
+		id: "accessories",
+		category: "Accessories",
+		items: [
+			{
+				image: laptop2,
+				name: "Laptop Chargers",
+				specs: ["Universal", "65W-90W", "Certified"],
+				condition: "New",
+				price: "$29",
+			},
+		],
+	},
+];
+
+const benefits = [
+	{
+		icon: Tag,
+		title: "Unbeatable Prices",
+		description:
+			"Get premium tech for up to 70% off retail prices. More power for your dollar.",
+	},
+	{
+		icon: ShieldCheck,
+		title: "Certified Quality",
+		description:
+			"Every device undergoes a rigorous 30-point inspection and is backed by our warranty.",
+	},
+	{
+		icon: Truck,
+		title: "Fast & Secure",
+		description:
+			"Quickly get your hands on your new gear with our secure and insured shipping.",
+	},
 ];
 
 const Products = () => {
-  return (
-    <div className="min-h-screen">
-      <Navigation />
-      
-      <section className="py-20 md:py-32 bg-gradient-to-b from-vanilla to-background">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
-          <h1 className="text-5xl md:text-7xl font-display font-bold text-foreground mb-6">
-            Certified Refurbished
-          </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
-            Quality devices at unbeatable prices. Every device tested, cleaned, and certified.
-          </p>
-        </div>
-      </section>
+	return (
+		<div className="min-h-screen bg-gray-950 text-white">
+			<Navigation />
 
-      {products.map((category) => (
-        <section
-          key={category.id}
-          id={category.id}
-          className="py-16 md:py-24 bg-background scroll-mt-20"
-        >
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-12 text-center">
-              {category.category}
-            </h2>
+			<main className="pt-24">
+				{/* Hero Section */}
+				<section className="relative py-20 md:py-32 text-center overflow-hidden">
+					<div className="absolute inset-0 bg-grid-fuchsia-500/10 [mask-image:linear-gradient(to_bottom,white_10%,transparent_90%)]"></div>
+					<div className="absolute inset-0 bg-gradient-to-b from-gray-950 via-gray-950/80 to-transparent"></div>
+					<div className="relative z-10 max-w-4xl mx-auto px-4">
+						<h1 className="gta-heading text-5xl md:text-7xl mb-4">
+							CERTIFIED{" "}
+							<span className="text-fuchsia-500">REFURBISHED</span>
+						</h1>
+						<p className="text-xl md:text-2xl text-gray-300 font-light max-w-3xl mx-auto">
+							High-performance gear at street prices. Tested, cleaned, and
+							certified for duty.
+						</p>
+					</div>
+				</section>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {category.items.map((item, index) => (
-                <div
-                  key={index}
-                  className="bg-card rounded-lg overflow-hidden border border-border hover-lift"
-                >
-                  <div className="relative aspect-square overflow-hidden">
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute top-4 right-4">
-                      <span className="bg-primary text-primary-foreground px-3 py-1 rounded-full text-xs font-medium">
-                        {item.condition}
-                      </span>
-                    </div>
-                  </div>
+				{/* Products Grid */}
+				<div className="relative z-10 -mt-16">
+					{products.map((category) => (
+						<section
+							key={category.id}
+							id={category.id}
+							className="py-16 md:py-24 scroll-mt-24"
+						>
+							<div className="max-w-7xl mx-auto px-4">
+								<h2 className="gta-heading text-4xl md:text-5xl text-center mb-12">
+									{category.category}
+								</h2>
+								<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+									{category.items.map((item, index) => (
+										<div
+											key={index}
+											className="glass-card border-white/10 rounded-xl overflow-hidden flex flex-col group"
+										>
+											<div className="relative aspect-video overflow-hidden">
+												<img
+													src={item.image}
+													alt={item.name}
+													className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+												/>
+												<div className="absolute top-4 right-4 bg-fuchsia-500 text-white px-3 py-1 rounded-full text-xs gta-heading tracking-widest">
+													{item.condition}
+												</div>
+											</div>
+											<div className="p-6 flex flex-col flex-grow">
+												<h3 className="gta-heading text-2xl text-cyan-400 mb-3">
+													{item.name}
+												</h3>
+												<ul className="space-y-2 mb-6">
+													{item.specs.map((spec, i) => (
+														<li
+															key={i}
+															className="flex items-center gap-2 text-sm text-gray-300 font-light"
+														>
+															<Check className="w-4 h-4 text-cyan-400" />
+															{spec}
+														</li>
+													))}
+												</ul>
+												<div className="mt-auto flex items-center justify-between">
+													<span className="gta-heading text-3xl text-white">
+														{item.price}
+													</span>
+													<Button
+														asChild
+														className="group/button bg-cyan-500 hover:bg-cyan-600 text-gray-900 font-bold rounded-lg px-4 py-2 transition-all duration-300"
+													>
+														<Link to="/contact">
+															BUY NOW
+															<ArrowRight className="ml-2 h-4 w-4 transform group-hover/button:translate-x-1 transition-transform" />
+														</Link>
+													</Button>
+												</div>
+											</div>
+										</div>
+									))}
+								</div>
+							</div>
+						</section>
+					))}
+				</div>
 
-                  <div className="p-6">
-                    <h3 className="text-xl font-semibold text-card-foreground mb-3">
-                      {item.name}
-                    </h3>
-                    <ul className="space-y-2 mb-4">
-                      {item.specs.map((spec, i) => (
-                        <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                          <span className="inline-block w-1 h-1 rounded-full bg-primary mt-1.5" />
-                          {spec}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="text-xs text-primary mb-4">{item.warranty}</p>
-                    <div className="flex items-center justify-between">
-                      <span className="text-2xl font-bold font-mono text-primary">
-                        {item.price}
-                      </span>
-                      <Button variant="outline" size="sm">
-                        Contact to Buy
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      ))}
+				{/* Benefits Section */}
+				<section className="py-20 md:py-32 bg-gray-950/50">
+					<div className="max-w-7xl mx-auto px-4">
+						<div className="text-center mb-16">
+							<h2 className="gta-heading text-4xl md:text-5xl">
+								WHY GO{" "}
+								<span className="text-cyan-400">REFURBISHED?</span>
+							</h2>
+						</div>
+						<div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+							{benefits.map((benefit) => (
+								<div
+									key={benefit.title}
+									className="glass-card p-8 border-white/10 text-center"
+								>
+									<div className="flex justify-center mb-6">
+										<div className="w-20 h-20 rounded-full bg-gray-900/80 flex items-center justify-center border-2 border-cyan-400/50">
+											<benefit.icon className="h-8 w-8 text-cyan-400" />
+										</div>
+									</div>
+									<h3 className="gta-heading text-2xl text-cyan-400 mb-3">
+										{benefit.title}
+									</h3>
+									<p className="text-gray-400 font-light">
+										{benefit.description}
+									</p>
+								</div>
+							))}
+						</div>
+					</div>
+				</section>
+			</main>
 
-      <section className="py-16 md:py-24 bg-vanilla">
-        <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6">
-            Why Buy Refurbished?
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
-            <div>
-              <div className="text-4xl font-bold text-primary mb-2">70%</div>
-              <p className="text-muted-foreground">Average savings vs. new</p>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-primary mb-2">90</div>
-              <p className="text-muted-foreground">Days warranty included</p>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-primary mb-2">100%</div>
-              <p className="text-muted-foreground">Quality tested devices</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </div>
-  );
+			<Footer />
+		</div>
+	);
 };
 
 export default Products;

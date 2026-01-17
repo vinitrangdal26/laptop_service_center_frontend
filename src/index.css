@@ -1,53 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    /* Dark Neon Base Colors - Purple & Pink Theme */
-    --background: 240 15% 6%;
-    --foreground: 0 0% 98%;
+    --background: 224 71.4% 4.1%; /* bg-gray-950 */
+    --foreground: 210 20% 98%;
+    --card: 224 71.4% 4.1%;
+    --card-foreground: 210 20% 98%;
+    --popover: 224 71.4% 4.1%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 322.3 89.8% 57.8%; /* fuchsia-500 */
+    --primary-foreground: 210 20% 98%;
+    --secondary: 188.8 100% 50%; /* cyan-400 */
+    --secondary-foreground: 224 71.4% 4.1%;
+    --muted: 215 27.9% 16.9%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+    --accent: 215 27.9% 16.9%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 215 27.9% 16.9%;
+    --input: 215 27.9% 16.9%;
+    --ring: 322.3 89.8% 57.8%;
+    --radius: 0.5rem;
+  }
 
-    --card: 240 18% 10%;
-    --card-foreground: 0 0% 96%;
-    --card-hover: 240 20% 12%;
-
-    --popover: 240 18% 10%;
-    --popover-foreground: 0 0% 96%;
-
-    --primary: 270 90% 60%;      /* Neon Purple */
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 320 90% 65%;    /* Neon Pink */
-    --secondary-foreground: 0 0% 100%;
-
-    --accent: 290 85% 65%;       /* Purple-Pink blend */
-    --accent-foreground: 0 0% 100%;
-
-    --muted: 240 12% 18%;
-    --muted-foreground: 240 5% 60%;
-
-    --border: 240 12% 18%;
-    --input: 240 12% 18%;
-    --ring: 270 90% 60%;
-
-    --destructive: 0 85% 60%;
-    --destructive-foreground: 0 0% 100%;
-
-    --radius: 1rem;
-
-    --sidebar-background: 240 15% 6%;
-    --sidebar-foreground: 0 0% 96%;
-    --sidebar-primary: 270 90% 60%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 18% 10%;
-    --sidebar-accent-foreground: 0 0% 96%;
-    --sidebar-border: 240 12% 18%;
-    --sidebar-ring: 270 90% 60%;
+  .dark {
+    --background: 224 71.4% 4.1%;
+    --foreground: 210 20% 98%;
+    --card: 224 71.4% 4.1%;
+    --card-foreground: 210 20% 98%;
+    --popover: 224 71.4% 4.1%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 322.3 89.8% 57.8%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 188.8 100% 50%;
+    --secondary-foreground: 224 71.4% 4.1%;
+    --muted: 215 27.9% 16.9%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+    --accent: 215 27.9% 16.9%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 215 27.9% 16.9%;
+    --input: 215 27.9% 16.9%;
+    --ring: 322.3 89.8% 57.8%;
   }
 }
 
@@ -55,18 +56,13 @@ All colors MUST be HSL.
   * {
     @apply border-border;
   }
-
-  html {
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
     scroll-behavior: smooth;
   }
-
-  body {
-    @apply bg-background text-foreground font-body;
-  }
-  
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display;
-    letter-spacing: -0.02em;
+    font-family: 'Montserrat', sans-serif;
   }
 }
 
@@ -74,30 +70,31 @@ All colors MUST be HSL.
   .text-balance {
     text-wrap: balance;
   }
-  
-  .hover-lift {
-    @apply transition-all duration-300 ease-out;
-  }
-  
-  .hover-lift:hover {
-    @apply -translate-y-1 shadow-lg;
-  }
-  
-  .perspective-1000 {
-    perspective: 1000px;
-  }
-  
-  .rotate-y-180 {
-    transform: rotateY(180deg);
+
+  .gta-heading {
+    @apply font-black italic uppercase tracking-tighter;
+    font-family: 'Montserrat', sans-serif;
   }
 
-  /* Glassmorphism utility */
-  .glass {
-    @apply bg-card/50 backdrop-blur-sm border border-primary/20;
+  .glass-card {
+    @apply backdrop-blur-md bg-gray-900/40 border border-white/10;
   }
 
-  /* Glow text utility */
-  .text-glow {
-    text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+  .contact-input {
+    @apply w-full bg-gray-900/80 border-2 border-white/10 focus:border-fuchsia-500 focus:ring-fuchsia-500/50 rounded-lg h-12 px-4 text-white placeholder:text-gray-500 transition-all duration-300;
   }
 }
+
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0.1;
+  mix-blend-mode: overlay;
+  z-index: 1000;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+

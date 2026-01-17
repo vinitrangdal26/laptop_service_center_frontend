@@ -1,123 +1,144 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Award, Users, Clock, Shield } from "lucide-react";
+import { Award, Users, Clock, Shield, LucideIcon } from "lucide-react";
 
-const stats = [
-  { icon: Users, value: "10,000+", label: "Happy Customers" },
-  { icon: Award, value: "15", label: "Years Experience" },
-  { icon: Clock, value: "Same Day", label: "Repair Service" },
-  { icon: Shield, value: "90 Days", label: "Warranty" },
+const stats: { icon: LucideIcon; value: string; label: string }[] = [
+	{ icon: Users, value: "10,000+", label: "Happy Customers" },
+	{ icon: Award, value: "15+", label: "Years of Experience" },
+	{ icon: Clock, value: "24-HOUR", label: "Turnaround Target" },
+	{ icon: Shield, value: "1-YEAR", label: "Warranty on Parts" },
+];
+
+const values = [
+	{
+		title: "Transparency",
+		description:
+			"Clear pricing, honest diagnostics. You'll always know what you're paying for and why.",
+	},
+	{
+		title: "Quality",
+		description:
+			"We use certified parts and stand behind our work with comprehensive warranties.",
+	},
+	{
+		title: "Sustainability",
+		description:
+			"Reducing e-waste through expert repair and refurbishment. Every device saved makes a difference.",
+	},
+	{
+		title: "Customer First",
+		description:
+			"Your satisfaction is our success. We're here to help every step of the way.",
+	},
 ];
 
 const About = () => {
-  return (
-    <div className="min-h-screen bg-background">
-      <Navigation />
-      
-      <section className="py-20 md:py-32 bg-background relative overflow-hidden">
-        {/* Background glow effects */}
-        <div className="absolute inset-0 bg-brand-radial opacity-20 pointer-events-none" />
-        
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center relative z-10">
-          <h1 className="text-5xl md:text-7xl font-display font-bold mb-6 animate-fade-up">
-            About <span className="bg-brand-gradient bg-clip-text text-transparent">Loyal-Tech</span>
-          </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto animate-fade-up" style={{ animationDelay: '100ms' }}>
-            Your trusted partner in tech repair and refurbishment since 2009
-          </p>
-        </div>
-      </section>
+	return (
+		<div className="min-h-screen bg-gray-950 text-white">
+			<Navigation />
 
-      <section className="py-16 md:py-24 bg-background relative">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center group">
-                <div className="w-16 h-16 rounded-full bg-brand-gradient flex items-center justify-center mx-auto mb-4 group-hover:shadow-glow transition-all duration-300">
-                  <stat.icon className="h-8 w-8 text-white" />
-                </div>
-                <div className="text-3xl md:text-4xl font-bold bg-brand-gradient bg-clip-text text-transparent mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-muted-foreground">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+			<main className="pt-24">
+				{/* Hero Section */}
+				<section className="relative py-20 md:py-32 text-center overflow-hidden">
+					<div className="absolute inset-0 bg-grid-cyan-500/10 [mask-image:linear-gradient(to_bottom,white_10%,transparent_90%)]"></div>
+					<div className="absolute inset-0 bg-gradient-to-b from-gray-950 via-gray-950/80 to-transparent"></div>
+					<div className="relative z-10 max-w-4xl mx-auto px-4">
+						<h1 className="gta-heading text-5xl md:text-7xl mb-4">
+							ABOUT{" "}
+							<span className="text-cyan-400">LOYAL-TECH</span>
+						</h1>
+						<p className="text-xl md:text-2xl text-gray-300 font-light max-w-3xl mx-auto">
+							Forged in 2009, we're the city's premier destination for elite tech
+							repairs and high-performance refurbished gear.
+						</p>
+					</div>
+				</section>
 
-      <section className="py-16 md:py-24 bg-background/50 backdrop-blur-sm relative overflow-hidden">
-        {/* Subtle glow */}
-        <div className="absolute inset-0 bg-brand-radial-center opacity-10 pointer-events-none" />
-        
-        <div className="max-w-4xl mx-auto px-6 lg:px-8 relative z-10">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-8 text-center">
-            Our Story
-          </h2>
-          <div className="space-y-6 text-lg text-foreground/80 leading-relaxed">
-            <p>
-              Founded in 2009, Loyal-Tech started as a small laptop repair shop with a simple mission: 
-              provide honest, affordable tech services that everyday people can trust. What began as a 
-              one-person operation has grown into a team of certified technicians serving thousands of 
-              customers across the region.
-            </p>
-            <p>
-              We believe technology should be accessible to everyone. That's why we expanded beyond repairs 
-              to offer certified refurbished devices and fair trade-in programs. Every device that comes 
-              through our doors receives the same attention to detail and quality standards we'd expect 
-              for our own family.
-            </p>
-            <p>
-              Today, Loyal-Tech is proud to be a leader in sustainable tech solutions. By repairing what 
-              can be fixed and giving pre-owned devices a second life, we're reducing e-waste while helping 
-              customers save money. Our commitment to transparency, quality, and customer satisfaction 
-              remains as strong as day one.
-            </p>
-          </div>
-        </div>
-      </section>
+				{/* Stats Section */}
+				<section className="py-16 -mt-16 relative z-20">
+					<div className="max-w-7xl mx-auto px-4">
+						<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
+							{stats.map((stat, index) => (
+								<div
+									key={index}
+									className="glass-card p-6 text-center border-white/10 hover:border-fuchsia-500/50 transition-colors duration-300"
+								>
+									<div className="flex justify-center mb-4">
+										<div className="w-16 h-16 rounded-full bg-gray-900/80 flex items-center justify-center border-2 border-cyan-400/50">
+											<stat.icon className="h-8 w-8 text-cyan-400" />
+										</div>
+									</div>
+									<p className="gta-heading text-3xl text-fuchsia-500 mb-2">
+										{stat.value}
+									</p>
+									<p className="text-sm text-gray-400 uppercase tracking-widest">
+										{stat.label}
+									</p>
+								</div>
+							))}
+						</div>
+					</div>
+				</section>
 
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-4xl mx-auto px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-12 text-center">
-            Our Values
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-card/50 backdrop-blur-sm p-6 rounded-2xl border border-primary/20 hover:border-primary/50 hover:shadow-glow-sm transition-all duration-300">
-              <h3 className="text-xl font-semibold text-foreground mb-3">Transparency</h3>
-              <p className="text-muted-foreground">
-                Clear pricing, honest diagnostics, and no hidden fees. You'll always know what you're 
-                paying for and why.
-              </p>
-            </div>
-            <div className="bg-card/50 backdrop-blur-sm p-6 rounded-2xl border border-primary/20 hover:border-primary/50 hover:shadow-glow-sm transition-all duration-300">
-              <h3 className="text-xl font-semibold text-foreground mb-3">Quality</h3>
-              <p className="text-muted-foreground">
-                We use certified parts, thorough testing processes, and stand behind our work with 
-                comprehensive warranties.
-              </p>
-            </div>
-            <div className="bg-card/50 backdrop-blur-sm p-6 rounded-2xl border border-primary/20 hover:border-primary/50 hover:shadow-glow-sm transition-all duration-300">
-              <h3 className="text-xl font-semibold text-foreground mb-3">Sustainability</h3>
-              <p className="text-muted-foreground">
-                Reducing e-waste through repair and refurbishment. Every device saved from the landfill 
-                makes a difference.
-              </p>
-            </div>
-            <div className="bg-card/50 backdrop-blur-sm p-6 rounded-2xl border border-primary/20 hover:border-primary/50 hover:shadow-glow-sm transition-all duration-300">
-              <h3 className="text-xl font-semibold text-foreground mb-3">Customer First</h3>
-              <p className="text-muted-foreground">
-                Your satisfaction is our success. From first contact to final handoff, we're here to 
-                help every step of the way.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+				{/* Story Section */}
+				<section className="py-20 md:py-28">
+					<div className="max-w-5xl mx-auto px-4 grid md:grid-cols-5 gap-12 items-center">
+						<div className="md:col-span-2">
+							<h2 className="gta-heading text-4xl md:text-5xl mb-4">
+								OUR{" "}
+								<span className="text-fuchsia-500">ORIGIN</span> STORY
+							</h2>
+						</div>
+						<div className="md:col-span-3 space-y-6 text-gray-300 font-light leading-relaxed text-lg">
+							<p>
+								Founded in the back alleys of the tech world in 2009, Loyal-Tech
+								started as a clandestine operation with a single mission: provide
+								brutally honest, high-caliber tech services that the people could
+								rely on. What began as a one-person crusade against planned
+								obsolescence has grown into an elite squad of certified
+								technicians, serving thousands of clients who demand the best.
+							</p>
+							<p>
+								We believe technology is a weapon, and it should be accessible to
+								everyone. That's why we expanded beyond repairs to offer
+								black-market-quality refurbished devices and aggressive trade-in
+								programs. Every device that crosses our bench receives the same
+								meticulous attention to detail we'd give our own gear.
+							</p>
+						</div>
+					</div>
+				</section>
 
-      <Footer />
-    </div>
-  );
+				{/* Values Section */}
+				<section className="py-20 md:py-28 bg-gray-950/50">
+					<div className="max-w-7xl mx-auto px-4">
+						<div className="text-center mb-16">
+							<h2 className="gta-heading text-4xl md:text-5xl">
+								THE{" "}
+								<span className="text-cyan-400">LOYAL-TECH</span> CODE
+							</h2>
+						</div>
+						<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+							{values.map((value) => (
+								<div
+									key={value.title}
+									className="glass-card p-8 border-white/10 hover:border-cyan-400/50 transition-colors duration-300 flex flex-col"
+								>
+									<h3 className="gta-heading text-2xl text-cyan-400 mb-4">
+										{value.title}
+									</h3>
+									<p className="text-gray-400 font-light flex-grow">
+										{value.description}
+									</p>
+								</div>
+							))}
+						</div>
+					</div>
+				</section>
+			</main>
+			<Footer />
+		</div>
+	);
 };
 
 export default About;
